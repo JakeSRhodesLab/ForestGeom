@@ -7,7 +7,7 @@ from sklearn.ensemble import RandomForestClassifier
 from forestgeom import Proximity
 from forestgeom.adapters import make_adapter
 from forestgeom.adapters.base import EnsembleAdapter
-from forestgeom.adapters.rf_et_rte import RFETAdapter
+from forestgeom.adapters.sklearn_forest import SklearnForestAdapter
 
 
 class CustomForest(ClassifierMixin, BaseEstimator):
@@ -18,7 +18,7 @@ class CustomForest(ClassifierMixin, BaseEstimator):
         self.model_ = RandomForestClassifier(
             n_estimators=self.n_estimators, random_state=42
         ).fit(X, y, sample_weight=sample_weight)
-        self.adapter_ = RFETAdapter(self.model_)
+        self.adapter_ = SklearnForestAdapter(self.model_)
         self.classes_ = self.model_.classes_
         return self
 

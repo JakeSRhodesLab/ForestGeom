@@ -1,4 +1,5 @@
 import numpy as np
+from sklearn.ensemble._forest import _get_n_samples_bootstrap
 from sklearn.ensemble._forest import _generate_unsampled_indices as _skl_generate_unsampled_indices
 from sklearn.ensemble._forest import _generate_sample_indices as _skl_generate_sample_indices
 
@@ -23,7 +24,7 @@ def _generate_sample_indices(random_state, n_samples, n_samples_bootstrap, sampl
 from .base import EnsembleAdapter
 
 
-class RFETAdapter(EnsembleAdapter):
+class SklearnForestAdapter(EnsembleAdapter):
     """
     Adapter for sklearn RandomForest / ExtraTrees / RandomTreesEmbedding ensembles.
     """
@@ -62,6 +63,7 @@ class RFETAdapter(EnsembleAdapter):
         if not getattr(self.estimator, "bootstrap", False):
             raise ValueError("get_oob_mask requires bootstrap=True.")
         n_samples = X_train.shape[0]
+        n_samples_bootstrap = _get_n_samples_bootstrap(n_samples, self.estimator.max_samples)
         n_trees = len(self.estimator.estimators_)
         oob_mask = np.zeros((n_samples, n_trees), dtype=np.int8)
 
@@ -69,7 +71,7 @@ class RFETAdapter(EnsembleAdapter):
             unsampled = _generate_unsampled_indices(
                 tree.random_state,
                 n_samples,
-                n_samples,
+                n_samples_bootstrap,
                 sample_weight,
             )
             oob_mask[unsampled, t] = 1
@@ -84,6 +86,7 @@ class RFETAdapter(EnsembleAdapter):
         if not getattr(self.estimator, "bootstrap", False):
             raise ValueError("get_in_bag_counts requires bootstrap=True.")
         n_samples = X_train.shape[0]
+        n_samples_bootstrap = _get_n_samples_bootstrap(n_samples, self.estimator.max_samples)
         n_trees = len(self.estimator.estimators_)
         counts = np.zeros((n_samples, n_trees), dtype=np.int32)
 
@@ -91,7 +94,7 @@ class RFETAdapter(EnsembleAdapter):
             sampled = _generate_sample_indices(
                 tree.random_state,
                 n_samples,
-                n_samples,
+                n_samples_bootstrap,
                 sample_weight,
             )
             binc = np.bincount(sampled, minlength=n_samples)

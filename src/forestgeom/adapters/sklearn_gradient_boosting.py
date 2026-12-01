@@ -2,7 +2,7 @@ import numpy as np
 from .base import EnsembleAdapter
 
 
-class GBTAdapter(EnsembleAdapter):
+class SklearnGradientBoostingAdapter(EnsembleAdapter):
     """
     Adapter for sklearn GradientBoosting estimators.
     """
