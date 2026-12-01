@@ -4,7 +4,6 @@ import pytest
 
 from forestgeom import Proximity
 from tests.prediction_helpers import predict_regression_from_proximity
-from forestgeom.adapters import rf_et_rte
 
 
 @pytest.mark.parametrize("forest_fixture", ["rf_regressor", "et_regressor"])

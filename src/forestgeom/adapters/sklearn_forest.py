@@ -24,7 +24,7 @@ def _generate_sample_indices(random_state, n_samples, n_samples_bootstrap, sampl
 from .base import EnsembleAdapter
 
 
-class RFETAdapter(EnsembleAdapter):
+class SklearnForestAdapter(EnsembleAdapter):
     """
     Adapter for sklearn RandomForest / ExtraTrees / RandomTreesEmbedding ensembles.
     """

@@ -8,8 +8,8 @@ from sklearn.ensemble import (
     GradientBoostingRegressor,
 )
 
-from .rf_et_rte import RFETAdapter
-from .gbt import GBTAdapter
+from .sklearn_forest import SklearnForestAdapter
+from .sklearn_gradient_boosting import SklearnGradientBoostingAdapter
 from .base import EnsembleAdapter
 
 
@@ -77,10 +77,10 @@ def make_adapter(estimator, weight_scheme=None):
         adapter = estimator
 
     elif isinstance(estimator, _RF_ET_RTE_CLASSES):
-        adapter = RFETAdapter(estimator)
+        adapter = SklearnForestAdapter(estimator)
 
     elif isinstance(estimator, _GBT_CLASSES):
-        adapter = GBTAdapter(estimator)
+        adapter = SklearnGradientBoostingAdapter(estimator)
     elif _PROXIMITY_FOREST_CLASSES and isinstance(estimator, _PROXIMITY_FOREST_CLASSES):
         adapter = ProximityForestsAdapter(estimator)
 

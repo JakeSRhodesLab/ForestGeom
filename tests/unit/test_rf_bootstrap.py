@@ -3,7 +3,7 @@ import pytest
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
 from sklearn.utils import check_random_state
 
-from forestgeom.adapters.rf_et_rte import RFETAdapter
+from forestgeom.adapters.sklearn_forest import SklearnForestAdapter
 
 
 @pytest.mark.parametrize("forest_class", [RandomForestRegressor, ExtraTreesRegressor])
@@ -23,7 +23,7 @@ def test_bootstrap_metadata_respects_max_samples(forest_class, max_samples):
         )
         for tree in forest.estimators_
     ])
-    adapter = RFETAdapter(forest)
+    adapter = SklearnForestAdapter(forest)
 
     np.testing.assert_array_equal(adapter.get_in_bag_counts(X), expected_counts)
     np.testing.assert_array_equal(adapter.get_oob_mask(X), expected_counts == 0)
